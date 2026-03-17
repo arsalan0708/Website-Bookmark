@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Web Bookmarks</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the dark theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2937; /* Darker blue-gray background */
+        }
+        .container-wrapper {
+            max-width: 1200px;
+        }
+        .link-card {
+            transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            background-color: #374151; /* Slightly lighter on hover */
+        }
+        .category-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #6366f1; /* Indigo underline */
+            border-radius: 9999px;
+        }
+        /* Lucide Icons (Inline SVG) - Fallback for missing icon library */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+    <!-- Minimal JS for interactivity is included below, but mainly this is HTML/CSS focused -->
+</head>
+<body class="p-6 md:p-10">
+
+    <div class="container-wrapper mx-auto">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 space-y-3">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white">
+                <span class="text-indigo-400">Daily</span> Web Bookmarks
+            </h1>
+            <p class="text-gray-400 text-lg">Your curated quick-access dashboard for essential sites.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="space-y-12">
+            
+            <!-- Category: Tech & Utility (Renamed from Search & Utility) -->
+            <section>
+                <h2 class="category-title text-3xl font-bold text-white mb-6">Tech & Utility</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Google -->
+                    <a href="https://www.google.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Search -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-red-400" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Google</h3>
+                                <p class="text-sm text-gray-400">Search the world's information.</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Wikipedia -->
+                    <a href="https://www.wikipedia.org" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Book -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-yellow-400" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Wikipedia</h3>
+                                <p class="text-sm text-gray-400">The free encyclopedia.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Stack Overflow -->
+                    <a href="https://stackoverflow.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Code -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-green-400" viewBox="0 0 24 24"><path d="M16 18l-4-4-4 4M8 6l4 4 4-4"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Stack Overflow</h3>
+                                <p class="text-sm text-gray-400">Q&A for developers.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- GitHub (NEW) -->
+                    <a href="https://github.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Code Branch -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-gray-300" viewBox="0 0 24 24"><path d="M18 6l-6 6-6-6"/><path d="M12 2v10"/><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M12 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M18 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">GitHub</h3>
+                                <p class="text-sm text-gray-400">Source code hosting.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Maps kept separately to keep the main grid layout consistent -->
+                <div class="mt-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Maps -->
+                        <a href="https://maps.google.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                            <div class="flex items-center space-x-4">
+                                <!-- Icon: Map Pin -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon text-blue-400" viewBox="0 0 24 24"><path d="M12 18s-4-4.5-4-8a4 4 0 0 1 8 0c0 3.5-4 8-4 8z"/><circle cx="12" cy="10" r="1.5"/></svg>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Maps</h3>
+                                    <p class="text-sm text-gray-400">Navigation and local search.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category: Shopping (NEW SECTION) -->
+            <section>
+                <h2 class="category-title text-3xl font-bold text-white mb-6">Shopping</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Amazon -->
+                    <a href="https://www.amazon.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Shopping Cart -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-yellow-500" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="16" cy="21" r="1"/><path d="M2.5 2.5h2l4 15h11l3-10H7.5"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Amazon</h3>
+                                <p class="text-sm text-gray-400">Everything you need, delivered.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- eBay -->
+                    <a href="https://www.ebay.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Dollar Sign (Price Tag) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-red-500" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">eBay</h3>
+                                <p class="text-sm text-gray-400">Buy and sell goods.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Category: Social & Media -->
+            <section>
+                <h2 class="category-title text-3xl font-bold text-white mb-6">Social & Media</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Video -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-red-500" viewBox="0 0 24 24"><path d="M21 7.5L14 12l7 4.5V7.5z"/><rect x="3" y="6" width="12" height="12" rx="2" ry="2"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">YouTube</h3>
+                                <p class="text-sm text-gray-400">Watch and share videos.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Twitter / X -->
+                    <a href="https://x.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Message Square -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-gray-300" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">X (Twitter)</h3>
+                                <p class="text-sm text-gray-400">Stay updated on trending topics.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Reddit -->
+                    <a href="https://www.reddit.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Users -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-orange-400" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Reddit</h3>
+                                <p class="text-sm text-gray-400">Forums and community content.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            
+            <!-- Category: News & Productivity -->
+            <section>
+                <h2 class="category-title text-3xl font-bold text-white mb-6">News & Productivity</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- The New York Times (Example News) -->
+                    <a href="https://www.nytimes.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Newspaper -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-pink-400" viewBox="0 0 24 24"><path d="M19 4v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4"/><path d="M10 9h6"/><path d="M10 13h6"/><path d="M10 17h6"/><path d="M5 4h14"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">NY Times</h3>
+                                <p class="text-sm text-gray-400">Latest international news.</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Google Calendar -->
+                    <a href="https://calendar.google.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Calendar -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-teal-400" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Calendar</h3>
+                                <p class="text-sm text-gray-400">Keep track of your schedule.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Email Client (Placeholder) -->
+                    <a href="https://mail.google.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Mail -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-purple-400" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Email (Gmail)</h3>
+                                <p class="text-sm text-gray-400">Check your inbox.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Video Calls (NEW) -->
+                    <a href="https://meet.google.com" target="_blank" class="link-card block bg-gray-700 p-5 rounded-xl shadow-lg border border-gray-600">
+                        <div class="flex items-center space-x-4">
+                            <!-- Icon: Video -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon text-orange-400" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="m10 12 3 2.5v-5L10 12z"/></svg>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Video Calls</h3>
+                                <p class="text-sm text-gray-400">Online meetings.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-gray-500 text-sm">
+            <p>Built with HTML & Tailwind CSS. Click any card to open the website.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
